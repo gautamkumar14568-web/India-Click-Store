@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="नवीनतम हिंदी समाचार - राष्ट्रीय, राजनीति, खेल, मनोरंजन, तकनीक, और दुनिया भर की खबरें।">
+    <meta name="keywords" content="हिंदी समाचार, ताज़ा खबरें, समाचार, राष्ट्रीय, राजनीति, खेल, मनोरंजन, तकनीक, दुनिया">
+    <title>हिन्दी समाचार</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #DD2C00; /* Deep Orange */
+            --secondary-color: #FF6D00; /* Orange */
+            --light-bg: #f4f4f4;
+            --light-card-bg: #ffffff;
+            --light-text: #333333;
+            --light-text-secondary: #555555;
+            --light-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            --light-hover-shadow: 0 8px 16px rgba(0,0,0,0.2);
+
+            --dark-bg: #121212;
+            --dark-card-bg: #1e1e1e;
+            --dark-text: #e0e0e0;
+            --dark-text-secondary: #b0b0b0;
+            --dark-shadow: 0 4px 8px rgba(255,255,255,0.05);
+            --dark-hover-shadow: 0 8px 16px rgba(255,255,255,0.1);
+
+            --border-radius: 8px;
+            --font-family: 'Noto Sans Devanagari', 'Arial', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--light-text);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
+            padding-bottom: 60px; /* Social bar ke liye jagah, agar fixed hai */
+        }
+
+        body.dark-theme {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        /* Theme Toggle Button */
+        #theme-toggle {
+            background: none;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        #theme-toggle:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Ad Banner 728x90 Styles (General) */
+        .ad-banner-728x90-wrapper { 
+            text-align: center;
+            padding: 10px 0;
+            background-color: var(--light-bg);
+            min-height: 90px; 
+        }
+        body.dark-theme .ad-banner-728x90-wrapper {
+            background-color: var(--dark-bg);
+        }
+
+
+        /* Category Navigation */
+        #category-nav {
+            background-color: var(--light-card-bg);
+            padding: 10px;
+            box-shadow: var(--light-shadow);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+        body.dark-theme #category-nav {
+            background-color: var(--dark-card-bg);
+            box-shadow: var(--dark-shadow);
+        }
+
+        #category-nav button {
+            background-color: transparent;
+            color: var(--light-text);
+            border: 1px solid var(--secondary-color);
+            padding: 8px 15px;
+            margin-right: 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s, color 0.3s;
+            font-family: var(--font-family);
+        }
+        body.dark-theme #category-nav button {
+            color: var(--dark-text);
+            border-color: var(--secondary-color);
+        }
+
+        #category-nav button:hover,
+        #category-nav button.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        body.dark-theme #category-nav button:hover,
+        body.dark-theme #category-nav button.active {
+            color: var(--dark-card-bg); 
+        }
+
+
+        /* Main Content Area */
+        #news-container {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 600px) {
+            #news-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        @media (min-width: 900px) {
+            #news-container {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+        }
+
+        /* News Card */
+        .news-card {
+            background-color: var(--light-card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--light-shadow);
+            overflow: hidden;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+        body.dark-theme .news-card {
+            background-color: var(--dark-card-bg);
+            box-shadow: var(--dark-shadow);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--light-hover-shadow);
+        }
+        body.dark-theme .news-card:hover {
+            box-shadow: var(--dark-hover-shadow);
+        }
+
+        .news-card img.lazy {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e0e0e0; 
+        }
+        body.dark-theme .news-card img.lazy {
+             background-color: #333; 
+        }
+
+
+        .news-card-content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card h3 {
+            font-size: 1.2em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--light-text);
+        }
+        body.dark-theme .news-card h3 {
+            color: var(--dark-text);
+        }
+
+        .news-card p.description {
+            font-size: 0.9em;
+            color: var(--light-text-secondary);
+            margin-bottom: 10px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        body.dark-theme .news-card p.description {
+            color: var(--dark-text-secondary);
+        }
+
+
+        .news-card .meta {
+            font-size: 0.8em;
+            color: #777;
+            margin-bottom: 15px;
+        }
+        body.dark-theme .news-card .meta {
+            color: #aaa;
+        }
+
+        .news-card .read-more {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-size: 0.9em;
+            transition: background-color 0.3s;
+            text-align: center;
+            align-self: flex-start;
+        }
+
+        .news-card .read-more:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .news-card.native-ad-card {
+            /* Styles for native ad card if it needs to look different */
+        }
+        /* Loader */
+        #loader {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid var(--primary-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            z-index: 2000;
+        }
+        body.dark-theme #loader {
+            border: 8px solid #444;
+            border-top: 8px solid var(--secondary-color);
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Error Message */
+        #error-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #D32F2F;
+            background-color: #FFCDD2;
+            border: 1px solid #D32F2F;
+            border-radius: var(--border-radius);
+            margin: 20px;
+        }
+        body.dark-theme #error-message {
+            color: #FF8A80;
+            background-color: #4E342E;
+            border-color: #FF8A80;
+        }
+
+        /* Scroll-to-Top Button */
+        #scrollToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px; 
+            right: 20px;
+            z-index: 999;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: var(--light-shadow);
+            transition: background-color 0.3s, opacity 0.3s, visibility 0.3s, bottom 0.3s;
+        }
+        body.dark-theme #scrollToTopBtn {
+             box-shadow: var(--dark-shadow);
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Social Bar Ad Styles */
+        #social-bar-ad-wrapper {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1001; 
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+            min-height: 40px; 
+        }
+        
+        @font-face {
+            font-family: 'Noto Sans Devanagari';
+            font-style: normal;
+            font-weight: 400;
+            src: local('Noto Sans Devanagari Regular'), local('NotoSansDevanagari-Regular'),
+                 url(https://fonts.gstatic.com/s/notosansdevanagari/v16/LY2XeVBRbpimNAZqIT022ELI4fWcQ7lD1x9u0w.woff2) format('woff2');
+            unicode-range: U+0900-097F, U+1CD0-1CF6, U+1CF8-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FB;
+        }
+    </style>
+
+    <!-- Native Banner Ad Script (loads once) -->
+    <script async="async" data-cfasync="false" src="//pl26715776.profitableratecpm.com/1a3d75dcf46fca0c2ecdbc517bbf94bf/invoke.js"></script>
+
+</head>
+<body>
+
+    <header>
+        <h1>हिन्दी समाचार</h1>
+        <button id="theme-toggle">थीम बदलें</button>
+    </header>
+
+    <!-- ▼▼▼ TOP BANNER 728x90 AD CODE PLACEMENT ▼▼▼ -->
+    <div class="ad-banner-728x90-wrapper" id="top-banner-ad">
+        <script type="text/javascript">
+            // Configuration for the top banner
+            window.atOptions = {
+                'key' : '9f928ae399f5bb1373baf291d8598807',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/9f928ae399f5bb1373baf291d8598807/invoke.js"></script>
+    </div>
+    <!-- ▲▲▲ TOP BANNER 728x90 AD CODE END ▲▲▲ -->
+
+    <nav id="category-nav">
+        <!-- Category buttons will be injected here by JavaScript -->
+    </nav>
+
+    <main>
+        <div id="news-container">
+            <!-- News cards (and native ads) will be injected here -->
+        </div>
+        <div id="loader"></div>
+        <div id="error-message">
+            <p>क्षमा करें, समाचार लोड करने में कोई समस्या हुई। कृपया अपनी इंटरनेट कनेक्टिविटी जांचें या बाद में पुनः प्रयास करें।</p>
+        </div>
+
+        <!-- ▼▼▼ BOTTOM BANNER 728x90 AD CODE PLACEMENT ▼▼▼ -->
+        <div class="ad-banner-728x90-wrapper" id="bottom-banner-ad" style="margin-top: 20px;">
+            <script type="text/javascript">
+                // Re-configuration for the bottom banner
+                // This assumes the invoke.js script can be called multiple times
+                // and will use the latest window.atOptions.
+                window.atOptions = {
+                    'key' : '9f928ae399f5bb1373baf291d8598807', // Same key
+                    'format' : 'iframe',
+                    'height' : 90,
+                    'width' : 728,
+                    'params' : {}
+                };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/9f928ae399f5bb1373baf291d8598807/invoke.js"></script>
+        </div>
+        <!-- ▲▲▲ BOTTOM BANNER 728x90 AD CODE END ▲▲▲ -->
+
+    </main>
+
+    <!-- ▼▼▼ SOCIAL BAR AD CODE PLACEMENT ▼▼▼ -->
+    <div id="social-bar-ad-wrapper">
+        <div id="social-bar-ad-content"> 
+             <script type='text/javascript' src='//pl26716245.profitableratecpm.com/4a/01/e8/4a01e8d5082e048b08f92341f098d1ee.js'></script>
+        </div>
+    </div>
+    <!-- ▲▲▲ SOCIAL BAR AD CODE END ▲▲▲ -->
+
+    <button id="scrollToTopBtn" title="ऊपर जाएं">⇧</button>
+
+    <script>
+        // --- CONFIGURATION ---
+        const API_KEY = "b4009b042503122759c8fb26411d9c03"; 
+        const GNEWS_API_BASE_URL = "https://gnews.io/api/v4/";
+        const CATEGORIES = [
+            { name: 'मुख्य समाचार', key: 'breaking-news' },
+            { name: 'राष्ट्रीय', key: 'nation' },
+            { name: 'विश्व', key: 'world' },
+            { name: 'व्यापार', key: 'business' },
+            { name: 'टेक्नोलॉजी', key: 'technology' },
+            { name: 'मनोरंजन', key: 'entertainment' },
+            { name: 'खेल', key: 'sports' },
+            { name: 'विज्ञान', key: 'science' },
+            { name: 'स्वास्थ्य', key: 'health' }
+        ];
+        const DEFAULT_CATEGORY = CATEGORIES[0].key;
+
+        // --- DOM ELEMENTS ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const categoryNav = document.getElementById('category-nav');
+        const newsContainer = document.getElementById('news-container');
+        const loader = document.getElementById('loader');
+        const errorMessageDiv = document.getElementById('error-message');
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        const socialBarAdWrapper = document.getElementById('social-bar-ad-wrapper'); 
+
+        // --- STATE ---
+        let currentCategory = DEFAULT_CATEGORY;
+        let lazyLoadInstance;
+        let articlesCache = null; 
+
+        // --- API FUNCTIONS ---
+        async function fetchNewsFromGNewsAPI(category) {
+            let url;
+            if (category === 'breaking-news') {
+                 url = `${GNEWS_API_BASE_URL}top-headlines?topic=${category}&lang=hi&country=in&token=${API_KEY}`;
+            } else {
+                 url = `${GNEWS_API_BASE_URL}top-headlines?topic=${category}&lang=hi&country=in&token=${API_KEY}`;
+            }
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => null);
+                    let errorMsg = `HTTP error! status: ${response.status}`;
+                    if (errorData && errorData.errors && errorData.errors.length > 0) {
+                        errorMsg += ` - ${errorData.errors.join(', ')}`;
+                    }
+                     if (response.status === 401) errorMsg = "API कुंजी अमान्य है या प्रमाणीकरण विफल रहा।";
+                     if (response.status === 403) errorMsg = "API कुंजी में इस संसाधन तक पहुँचने की अनुमति नहीं है या सीमा पार हो गई है।";
+                     if (response.status === 429) errorMsg = "API अनुरोध सीमा पार हो गई है। कृपया बाद में प्रयास करें।";
+                    throw new Error(errorMsg);
+                }
+                const data = await response.json();
+                articlesCache = data.articles.map(article => ({ 
+                    title: article.title,
+                    description: article.description,
+                    content: article.content,
+                    imageUrl: article.image,
+                    url: article.url,
+                    readMoreUrl: article.url,
+                    author: article.source ? article.source.name : 'अज्ञात स्रोत',
+                    date: article.publishedAt,
+                    time: new Date(article.publishedAt).toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' })
+                }));
+                return articlesCache;
+            } catch (error) {
+                console.error("GNews API Fetch Error:", error);
+                throw error;
+            }
+        }
+
+        // --- DISPLAY FUNCTIONS ---
+        function showLoader() { loader.style.display = 'block'; }
+        function hideLoader() { loader.style.display = 'none'; }
+        function displayErrorMessage(message) {
+            errorMessageDiv.querySelector('p').textContent = message || 'क्षमा करें, समाचार लोड करने में कोई समस्या हुई।';
+            errorMessageDiv.style.display = 'block';
+            newsContainer.innerHTML = '';
+        }
+        function hideErrorMessage() { errorMessageDiv.style.display = 'none'; }
+
+        function formatDate(isoDateString) {
+            if (!isoDateString) return 'अज्ञात तिथि';
+            try {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(isoDateString).toLocaleDateString('hi-IN', options);
+            } catch (e) { return isoDateString; }
+        }
+
+        function createNewsCard(article) {
+            const card = document.createElement('article');
+            card.className = 'news-card';
+            const placeholderImage = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22400%22%20height%3D%22200%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cstyle%20type%3D%22text%2Fcss%22%3E%23holder_1%20text%20%7B%20fill%3A%23AAAAAA%3Bfont-weight%3Anormal%3Bfont-family%3Avar(--font-family)%2Csans-serif%3Bfont-size%3A20pt%20%7D%20%3C%2Fstyle%3E%3C%2Fdefs%3E%3Cg%20id%3D%22holder_1%22%3E%3Crect%20width%3D%22400%22%20height%3D%22200%22%20fill%3D%22%23EEEEEE%22%3E%3C%2Frect%3E%3Cg%3E%3Ctext%20x%3D%22145.33333333333334%22%20y%3D%22108.5%22%3EImage%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E';
+            const image = document.createElement('img');
+            image.classList.add('lazy');
+            image.setAttribute('data-src', article.imageUrl || placeholderImage);
+            image.src = placeholderImage;
+            image.alt = article.title || 'समाचार छवि';
+            image.onerror = function() { this.onerror=null; this.src=placeholderImage; if(this.dataset.src) delete this.dataset.src; };
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'news-card-content';
+            const title = document.createElement('h3');
+            title.textContent = article.title || 'शीर्षक उपलब्ध नहीं';
+            const description = document.createElement('p');
+            description.className = 'description';
+            description.textContent = article.description || article.content || 'विवरण उपलब्ध नहीं';
+            const meta = document.createElement('div');
+            meta.className = 'meta';
+            const dateStr = formatDate(article.date);
+            const timeStr = article.time || '';
+            meta.textContent = `${dateStr} ${timeStr ? '• ' + timeStr : ''} ${article.author ? '• ' + article.author : ''}`;
+            const readMoreLink = document.createElement('a');
+            readMoreLink.className = 'read-more';
+            readMoreLink.href = article.readMoreUrl || '#';
+            readMoreLink.target = '_blank';
+            readMoreLink.rel = 'noopener noreferrer';
+            readMoreLink.textContent = 'और पढ़ें';
+            contentDiv.appendChild(title);
+            contentDiv.appendChild(description);
+            contentDiv.appendChild(meta);
+            contentDiv.appendChild(readMoreLink);
+            card.appendChild(image);
+            card.appendChild(contentDiv);
+            return card;
+        }
+
+        function displayNews(articles) {
+            newsContainer.innerHTML = '';
+            if (!articles || articles.length === 0) {
+                const currentCategoryName = CATEGORIES.find(c => c.key === currentCategory)?.name || currentCategory;
+                displayErrorMessage(`"${currentCategoryName}" श्रेणी में कोई समाचार नहीं मिला।`);
+                return;
+            }
+
+            const NATIVE_AD_INTERVAL = 4; 
+            // ध्यान दें: यदि यह div ID (`container-1a3d...`) एक से अधिक बार डाला जाता है,
+            // तो head में मौजूद स्क्रिप्ट संभवतः केवल पहले वाले को ही विज्ञापन से भरेगी।
+            // एक ही ID का एकाधिक बार उपयोग HTML में मान्य नहीं है।
+            const nativeAdDivHTML = `<div id="container-1a3d75dcf46fca0c2ecdbc517bbf94bf"></div>`;
+            
+            const nativeAdCardHTML = `
+                <div class="news-card-content" style="padding: 15px;">
+                    ${nativeAdDivHTML}
+                </div>`;
+
+            articles.forEach((article, index) => {
+                const card = createNewsCard(article);
+                newsContainer.appendChild(card);
+
+                // Insert native ad placeholder
+                if ((index + 1) % NATIVE_AD_INTERVAL === 0 && (index + 1) < articles.length) {
+                    const adCard = document.createElement('article');
+                    adCard.className = 'news-card native-ad-card'; 
+                    adCard.innerHTML = nativeAdCardHTML;
+                    newsContainer.appendChild(adCard);
+                    // यदि invoke.js को प्रत्येक नए div के लिए फिर से चलाने की आवश्यकता है, तो वह यहाँ करना होगा,
+                    // लेकिन यह विज्ञापन प्रदाता पर निर्भर करता है।
+                    // आमतौर पर, head में लोड की गई स्क्रिप्ट पेज पर मौजूद सभी संगत ID को ढूंढ लेती है।
+                }
+            });
+            setupLazyLoading();
+        }
+
+        // --- EVENT HANDLERS & LOGIC ---
+        async function loadNews(category) {
+            currentCategory = category;
+            showLoader();
+            hideErrorMessage();
+            updateActiveCategoryButton(category);
+            try {
+                const articles = await fetchNewsFromGNewsAPI(category);
+                displayNews(articles);
+            } catch (error) {
+                console.error("Failed to load news:", error);
+                displayErrorMessage(error.message || 'समाचार लोड करने में विफल।');
+            } finally {
+                hideLoader();
+            }
+        }
+
+        function setupCategoryButtons() {
+            CATEGORIES.forEach(category => {
+                const button = document.createElement('button');
+                button.textContent = category.name;
+                button.dataset.categoryKey = category.key;
+                button.addEventListener('click', () => loadNews(category.key));
+                categoryNav.appendChild(button);
+            });
+        }
+
+        function updateActiveCategoryButton(activeCategoryKey) {
+            const buttons = categoryNav.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.classList.toggle('active', button.dataset.categoryKey === activeCategoryKey);
+            });
+        }
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.add('dark-theme');
+                themeToggleBtn.textContent = 'लाइट मोड';
+            } else {
+                document.body.classList.remove('dark-theme');
+                themeToggleBtn.textContent = 'डार्क मोड';
+            }
+        }
+
+        function toggleTheme() {
+            const newTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+            localStorage.setItem('newsAppTheme', newTheme);
+            applyTheme(newTheme);
+        }
+
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem('newsAppTheme') || 'light';
+            applyTheme(savedTheme);
+        }
+
+        function handleScroll() {
+            let socialBarVisibleHeight = 0;
+            if (socialBarAdWrapper && getComputedStyle(socialBarAdWrapper).display !== 'none') {
+                if (socialBarAdWrapper.querySelector('#social-bar-ad-content').childNodes.length > 0 || socialBarAdWrapper.offsetHeight > 10) { 
+                    socialBarVisibleHeight = socialBarAdWrapper.offsetHeight;
+                }
+            }
+
+            if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+                scrollToTopBtn.style.display = "block";
+            } else {
+                scrollToTopBtn.style.display = "none";
+            }
+            
+            scrollToTopBtn.style.bottom = (socialBarVisibleHeight + 20) + 'px';
+        }
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function setupLazyLoading() {
+            const lazyImages = document.querySelectorAll('img.lazy');
+            if ('IntersectionObserver' in window) {
+                if (lazyLoadInstance) lazyLoadInstance.disconnect();
+                lazyLoadInstance = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const lazyImage = entry.target;
+                            if (lazyImage.dataset.src) {
+                                lazyImage.src = lazyImage.dataset.src;
+                                lazyImage.classList.remove('lazy');
+                            }
+                            lazyLoadInstance.unobserve(lazyImage);
+                        }
+                    });
+                }, { rootMargin: "0px 0px 100px 0px" });
+                lazyImages.forEach(lazyImage => lazyLoadInstance.observe(lazyImage));
+            } else {
+                lazyImages.forEach(lazyImage => {
+                    if (lazyImage.dataset.src) {
+                        lazyImage.src = lazyImage.dataset.src;
+                        lazyImage.classList.remove('lazy');
+                    }
+                });
+            }
+        }
+        
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedTheme();
+            themeToggleBtn.addEventListener('click', toggleTheme);
+            setupCategoryButtons();
+            loadNews(DEFAULT_CATEGORY); 
+
+            window.addEventListener('scroll', handleScroll);
+            scrollToTopBtn.addEventListener('click', scrollToTop);
+
+            function adjustBodyPadding() {
+                let socialBarVisibleHeight = 0;
+                if (socialBarAdWrapper && getComputedStyle(socialBarAdWrapper).display !== 'none') {
+                    if (socialBarAdWrapper.querySelector('#social-bar-ad-content').childNodes.length > 0 || socialBarAdWrapper.offsetHeight > 10) {
+                       socialBarVisibleHeight = socialBarAdWrapper.offsetHeight;
+                    }
+                }
+                document.body.style.paddingBottom = (socialBarVisibleHeight > 0 ? socialBarVisibleHeight + 10 : 60) + 'px'; 
+                handleScroll(); 
+            }
+
+            if (window.MutationObserver && socialBarAdWrapper) {
+                const observer = new MutationObserver(adjustBodyPadding);
+                observer.observe(socialBarAdWrapper, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+            }
+            
+            adjustBodyPadding(); 
+
+            if (!navigator.onLine) {
+                displayErrorMessage("आप ऑफ़लाइन हैं। कृपया अपनी इंटरनेट कनेक्टिविटी जांचें।");
+            }
+            window.addEventListener('offline', () => displayErrorMessage("आप ऑफ़लाइन हो गए हैं।"));
+            window.addEventListener('online', () => {
+                hideErrorMessage();
+                loadNews(currentCategory);
+            });
+        });
+
+    </script>
+
+    <!-- ▼▼▼ POPUNDER AD CODE PLACEMENT (सावधानी से उपयोग करें!) ▼▼▼ -->
+    <script type='text/javascript' src='//pl26716028.profitableratecpm.com/e2/90/d2/e290d24b18d439e4fcee6d1b1147a70d.js'></script>
+    <!-- ▲▲▲ POPUNDER AD CODE END ▲▲▲ -->
+
+</body>
+</html>
